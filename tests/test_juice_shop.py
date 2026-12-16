@@ -22,9 +22,11 @@ def test_register_new_user(setup):
     home_page.close_welcome_banner()
     time.sleep(5)
     home_page.dismiss_cookie_banner()
+    setup.get(BASE_URL.rstrip('/') + '/#/register')
     register_page.fill_registration_form()
-    time.sleep(5)
-    assert "Registration successful" in setup.page_source
+    register_page.submit_registration()
+    register_page.wait.until(lambda driver: 'Registration successful' in driver.page_source,
+                             message='Registration confirmation was not displayed')
 
 
 @pytest.mark.skip(reason="Purchase flow incomplete; add cart and checkout assertions before enabling.")
