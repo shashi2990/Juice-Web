@@ -1,17 +1,17 @@
-# utils/random_data.py
-
-import random
+"""Generate disposable registration data using reserved example domains."""
+import secrets
 import string
-
+from uuid import uuid4
 
 def generate_random_email():
-    return ''.join(random.choices(string.ascii_letters + string.digits, k=12)) + "@test.com"
-
+    return f"qa-{uuid4().hex}@example.com"
 
 def generate_random_password():
-    return ''.join(
-        random.choices(string.ascii_letters + string.punctuation + string.ascii_uppercase + string.digits, k=19))
-
+    rng = secrets.SystemRandom()
+    required = [rng.choice(chars) for chars in (string.ascii_lowercase, string.ascii_uppercase, string.digits, "!@#$")]
+    required.extend(rng.choice(string.ascii_letters + string.digits + "!@#$") for _ in range(15))
+    rng.shuffle(required)
+    return "".join(required)
 
 def generate_random_string(length=10):
-    return ''.join(random.choices(string.ascii_letters, k=length))
+    return "".join(secrets.choice(string.ascii_letters) for _ in range(length))
