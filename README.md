@@ -82,3 +82,20 @@ Upgrades pip and installs the dependencies listed in the requirement.txt file us
 
 - The CI/CD workflow will now be automatically triggered to run on every push or pull request to the master branch of the repository.
 
+
+## Authorized test target
+
+The default target is the isolated local Juice Shop at `http://127.0.0.1:3000/`.
+Set `JUICE_SHOP_BASE_URL` to an HTTP(S) application base URL if needed.
+Non-loopback targets require explicit opt-in using
+`JUICE_SHOP_ALLOW_EXTERNAL_TARGET=true`. Use this only for an environment you are authorized to test;
+the registration test creates a user. The opt-in does not establish that permission.
+URLs with embedded credentials, queries or fragments are rejected.
+Do not put production credentials or targets in version control.
+This check validates the initial URL; it does not restrict browser redirects.
+
+Run target configuration tests without a browser or test dependencies:
+
+    python -m unittest discover -s offline_tests -v
+
+The target configuration workflow runs these offline checks and uploads their output.
